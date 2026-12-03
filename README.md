@@ -2,6 +2,10 @@
 
 Asisten produktivitas ringan berbasis **AutoHotkey v2** untuk Windows yang terintegrasi dengan **Google Gemini API**. Cukup blok teks di aplikasi mana saja (WhatsApp Desktop, Browser, Word, Excel, Notepad), tekan *hotkey*, dan teks akan otomatis dikoreksi, diterjemahkan, atau dibalas sesuai SOP Customer Service.
 
+[![Download EXE](https://img.shields.io/badge/Download-Windows_EXE-2ea44f?style=for-the-badge&logo=windows&logoColor=white)](../../releases/latest)
+[![AutoHotkey v2](https://img.shields.io/badge/AutoHotkey-v2.0-334455?style=for-the-badge&logo=autohotkey&logoColor=white)](https://www.autohotkey.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](LICENSE)
+
 ## ✨ Fitur Utama
 
 1. **✏️ Mode Auto Correct (Bahasa Indonesia)**
