@@ -1,0 +1,51 @@
+name: Auto Compile AHK to EXE
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '**.ahk'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Ambil kode dari repositori
+        uses: actions/checkout@v4
+
+      - name: Download & Extract AutoHotkey v2
+        shell: pwsh
+        run: |
+          $release = Invoke-RestMethod -Uri "https://api.github.com/repos/AutoHotkey/AutoHotkey/releases/latest"
+          $asset = $release.assets | Where-Object { $_.name -like "AutoHotkey_2*.zip" } | Select-Object -First 1
+          Invoke-WebRequest -Uri $asset.browser_download_url -OutFile "ahk.zip"
+          Expand-Archive -Path "ahk.zip" -DestinationPath "ahk" -Force
+
+      - name: Compile AHK menjadi EXE
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path "dist" -Force | Out-Null
+          $ahkFile  = Get-ChildItem -Filter "*.ahk" | Select-Object -First 1
+          $exeOut   = "$PWD\dist\$($ahkFile.BaseName).exe"
+          $compiler = (Resolve-Path ".\ahk\Compiler\Ahk2Exe.exe").Path
+          $baseExe  = (Resolve-Path ".\ahk\AutoHotkey64.exe").Path
+
+          $argsList = @(
+            "/in", "`"$($ahkFile.FullName)`"",
+            "/out", "`"$exeOut`"",
+            "/base", "`"$baseExe`""
+          )
+          Start-Process -FilePath $compiler -ArgumentList $argsList -Wait -NoNewWindow
+
+      - name: Upload EXE ke GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: "Latest Release (Windows EXE)"
+          body: "File `.exe` ini di-compile secara otomatis oleh GitHub dari kode sumber `.ahk` terbaru."
+          files: "dist/*.exe"
