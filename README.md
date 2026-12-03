@@ -35,7 +35,9 @@ Asisten produktivitas berbasis **AutoHotkey v2** untuk Windows yang terintegrasi
 
 ## 📸 Tampilan Aplikasi
 
-<img width="574" height="838" alt="image" src="https://github.com/user-attachments/assets/a2debb53-9a6b-484f-a7f9-b1683434d2b0" />
+<img width="570" height="834" alt="image" src="https://github.com/user-attachments/assets/69a84d10-86b9-46de-a35c-2b383d59f35d" />
+<img width="573" height="835" alt="image" src="https://github.com/user-attachments/assets/0e67eeea-5178-4d06-99d5-96de0a98835e" />
+
 
 
 ## 📄 Lisensi
