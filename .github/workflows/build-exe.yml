@@ -18,13 +18,18 @@ jobs:
       - name: Ambil kode dari repositori
         uses: actions/checkout@v4
 
-      - name: Download & Extract AutoHotkey v2
+      - name: Download AutoHotkey v2 & Ahk2Exe
         shell: pwsh
         run: |
-          $release = Invoke-RestMethod -Uri "https://api.github.com/repos/AutoHotkey/AutoHotkey/releases/latest"
-          $asset = $release.assets | Where-Object { $_.name -like "AutoHotkey_2*.zip" } | Select-Object -First 1
-          Invoke-WebRequest -Uri $asset.browser_download_url -OutFile "ahk.zip"
+          $ahkRelease = Invoke-RestMethod -Uri "https://api.github.com/repos/AutoHotkey/AutoHotkey/releases/latest"
+          $ahkAsset = $ahkRelease.assets | Where-Object { $_.name -like "AutoHotkey_2*.zip" } | Select-Object -First 1
+          Invoke-WebRequest -Uri $ahkAsset.browser_download_url -OutFile "ahk.zip"
           Expand-Archive -Path "ahk.zip" -DestinationPath "ahk" -Force
+
+          $compilerRelease = Invoke-RestMethod -Uri "https://api.github.com/repos/AutoHotkey/Ahk2Exe/releases/latest"
+          $compilerAsset = $compilerRelease.assets | Where-Object { $_.name -like "*.zip" } | Select-Object -First 1
+          Invoke-WebRequest -Uri $compilerAsset.browser_download_url -OutFile "ahk2exe.zip"
+          Expand-Archive -Path "ahk2exe.zip" -DestinationPath "ahk2exe" -Force
 
       - name: Compile AHK menjadi EXE
         shell: pwsh
@@ -32,8 +37,8 @@ jobs:
           New-Item -ItemType Directory -Path "dist" -Force | Out-Null
           $ahkFile  = Get-ChildItem -Filter "*.ahk" | Select-Object -First 1
           $exeOut   = "$PWD\dist\$($ahkFile.BaseName).exe"
-          $compiler = (Resolve-Path ".\ahk\Compiler\Ahk2Exe.exe").Path
-          $baseExe  = (Resolve-Path ".\ahk\AutoHotkey64.exe").Path
+          $compiler = (Get-ChildItem -Path ".\ahk2exe" -Recurse -Filter "Ahk2Exe.exe" | Select-Object -First 1).FullName
+          $baseExe  = (Get-ChildItem -Path ".\ahk" -Recurse -Filter "AutoHotkey64.exe" | Select-Object -First 1).FullName
 
           $argsList = @(
             "/in", "`"$($ahkFile.FullName)`"",
@@ -41,6 +46,10 @@ jobs:
             "/base", "`"$baseExe`""
           )
           Start-Process -FilePath $compiler -ArgumentList $argsList -Wait -NoNewWindow
+
+          if (-not (Test-Path $exeOut)) {
+            throw "Gagal membuat file EXE di $exeOut"
+          }
 
       - name: Upload EXE ke GitHub Releases
         uses: softprops/action-gh-release@v2
