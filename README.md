@@ -1,9 +1,6 @@
-# AutoCorrect-Translate-CS-
-Asisten desktop ringan berbasis AutoHotkey v2 &amp; Google Gemini AI untuk koreksi EYD/KBBI, terjemahan bahasa daerah/internasional, dan balas chat Customer Service sesuai SOP.
+# Auto Correct / Translate / CS — Gemini AI
 
-# Auto Correct / Translate / CS — Gemini AI (AutoHotkey v2)
-
-Asisten produktivitas berbasis **AutoHotkey v2** untuk Windows yang terintegrasi dengan **Google Gemini API**. Cukup blok teks di aplikasi mana saja (WhatsApp Desktop, Browser, Word, Excel, Notepad), tekan *hotkey*, dan teks akan otomatis dikoreksi, diterjemahkan, atau dibalas sesuai SOP Customer Service.
+Asisten produktivitas ringan berbasis **AutoHotkey v2** untuk Windows yang terintegrasi dengan **Google Gemini API**. Cukup blok teks di aplikasi mana saja (WhatsApp Desktop, Browser, Word, Excel, Notepad), tekan *hotkey*, dan teks akan otomatis dikoreksi, diterjemahkan, atau dibalas sesuai SOP Customer Service.
 
 ## ✨ Fitur Utama
 
@@ -23,15 +20,27 @@ Asisten produktivitas berbasis **AutoHotkey v2** untuk Windows yang terintegrasi
    - Mendukung file aturan `sop_cs.txt` yang bisa diedit langsung dari aplikasi untuk mencegah kesalahan berulang.
 
 4. **⚡ Ringan & Tanpa Dependensi Eksternal**
-   - Berjalan murni menggunakan AutoHotkey v2 dan `curl.exe` bawaan Windows 10/11 (tanpa perlu instal Python atau Node.js).
+   - Berjalan mandiri menggunakan `curl.exe` bawaan Windows 10/11 (tanpa perlu instal Python atau Node.js).
    - Mendukung *System Tray*, *Auto-Timer*, dan opsi *Windows Startup*.
 
-## 🛠️ Cara Menggunakan
+## 🚀 Cara Instal & Menggunakan
 
+### Opsi 1: Langsung Pakai File `.exe` (Tanpa Instal AutoHotkey)
+1. Buka halaman **[Releases Terbaru](../../releases/latest)** dan unduh file `.exe` yang tersedia.
+2. Simpan file `.exe` di folder khusus (misalnya `D:\Tools\AutoCorrect-CS\`), karena aplikasi akan otomatis membuat file pengaturan `config.ini` dan `sop_cs.txt` di folder yang sama.
+3. Klik dua kali file `.exe` untuk menjalankannya.
+
+> **Catatan Windows SmartScreen / Antivirus:** File `.exe` yang di-compile dari AutoHotkey terkadang memicu peringatan *false positive* di Windows Defender. Jika muncul peringatan SmartScreen, klik **More info → Run anyway**, atau gunakan Opsi 2 untuk menjalankan langsung dari kode sumber.
+
+### Opsi 2: Jalankan dari Kode Sumber (`.ahk`)
 1. Instal **[AutoHotkey v2.0](https://www.autohotkey.com/)** di Windows.
-2. Unduh file `AutoCorrect-Translate-CS.ahk` dari repositori ini, lalu klik dua kali untuk menjalankannya.
-3. Dapatkan API Key gratis di **[Google AI Studio](https://aistudio.google.com/)**, lalu tempelkan ke kolom **API Key** di aplikasi.
-4. Blok teks di aplikasi mana saja, lalu tekan hotkey default **`Ctrl + Shift + X`** (bisa diubah sesuai keinginan).
+2. Unduh kode sumber `.ahk` dari repositori ini, lalu klik dua kali untuk menjalankannya.
+
+## ⚙️ Pengaturan Awal
+
+1. Dapatkan API Key gratis di **[Google AI Studio](https://aistudio.google.com/)**, lalu tempelkan ke kolom **API Key** di aplikasi.
+2. Blok teks di aplikasi mana saja, lalu tekan hotkey default **`Ctrl + Shift + X`** (bisa diubah sesuai keinginan).
+3. Khusus **Mode Customer Service**, klik tombol **Edit SOP & Pantangan AI** untuk menyesuaikan aturan toko/bisnis milikmu.
 
 ## 📸 Tampilan Aplikasi
 
